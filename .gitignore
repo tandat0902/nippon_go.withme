@@ -34,10 +34,12 @@ bld/
 [Ll]ogs/
 
 .vs/
+dist/
 node_modules/
 .env
 bin/
 obj/
+appsettings.Development.json
 
 # Visual Studio 2017 auto generated files
 Generated\ Files/
