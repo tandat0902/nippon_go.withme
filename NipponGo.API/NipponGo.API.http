@@ -1,0 +1,6 @@
+@nip.backend_HostAddress = http://localhost:5072
+
+GET {{nip.backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
