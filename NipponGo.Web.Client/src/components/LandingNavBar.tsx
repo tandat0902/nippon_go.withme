@@ -46,7 +46,7 @@ export const LandingNavBar: React.FC<LandingNavBarProps> = ({ hideLanguageSelect
         <div className="md:flex items-center gap-8">
           {/* Language Selector - Split Layout */}
           {!hideLanguageSelector && (
-            <div className="flex items-center gap-4 w-full max-w-80 justify-between">
+            <div className="flex items-center gap-4 w-full max-w-80 justify-end">
               {/* Left: Language Label */}
               <div className="hidden md:flex items-center gap-2 text-1xs font-bold tracking-widest text-neutral-500 font-label whitespace-nowrap">
                 <span className="material-symbols-outlined text-[18px] shrink-0">language</span>
@@ -56,12 +56,14 @@ export const LandingNavBar: React.FC<LandingNavBarProps> = ({ hideLanguageSelect
               {/* Right: Language Selector Dropdown */}
               <div className="relative" ref={dropdownRef}>
                 <button
-                  className="flex items-center gap-2 text-1xs font-bold tracking-widest text-neutral-700 dark:text-neutral-300 transition-all font-label cursor-pointer px-3 py-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700 whitespace-nowrap"
+                  className="w-50 flex items-center justify-between gap-2 text-1xs font-bold tracking-widest text-neutral-700 dark:text-neutral-300 transition-all font-label cursor-pointer px-3 py-1.5 rounded-lg bg-neutral-100 dark:hover:bg-neutral-700 whitespace-nowrap"
                   onClick={() => setShowLanguageDropdown(!showLanguageDropdown)}
                 >
-                  <img src={currentFlag} alt="Flag" className="w-6 h-4 rounded-sm object-cover shrink-0" />
-                  <span className="whitespace-nowrap">{currentLanguageName}</span>
-                  <span className={`material-symbols-outlined text-[16px] transition-transform duration-200 flex-shrink-0 ${showLanguageDropdown ? 'rotate-180' : ''}`}>
+                  <div className="flex items-center gap-2">
+                    <img src={currentFlag} alt="Flag" className="w-6 h-4 rounded-sm object-cover shrink-0" />
+                    <span className="whitespace-nowrap">{currentLanguageName}</span>
+                  </div>
+                  <span className={`material-symbols-outlined text-[16px] transition-transform duration-200 shrink-0 ${showLanguageDropdown ? 'rotate-180' : ''}`}>
                     expand_more
                   </span>
                 </button>

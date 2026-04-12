@@ -23,7 +23,7 @@ export const translations = {
       greetings: { VN: 'Xin chào!', JP: 'こんにちは!', EN: 'Hello!' },
     },
     landingPage: {
-      navBar: { languageLabel: '表示言語:' },
+      navBar: { languageLabel: '言語を選択する:' },
       hero: {
         title: '無料で楽しく効果的に日本語を学ぼう!',
         buttonStart: 'スタート',
