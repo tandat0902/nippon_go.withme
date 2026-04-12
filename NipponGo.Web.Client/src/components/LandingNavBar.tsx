@@ -43,45 +43,52 @@ export const LandingNavBar: React.FC<LandingNavBarProps> = ({ hideLanguageSelect
           nippongo!
         </div>
 
-        <div className="hidden md:flex items-center gap-8">
-          {/* Language Selector Dropdown */}
+        <div className="md:flex items-center gap-8">
+          {/* Language Selector - Split Layout */}
           {!hideLanguageSelector && (
-            <div className="relative" ref={dropdownRef}>
-              <button
-                className="flex items-center gap-2 text-1xs font-bold tracking-widest text-neutral-500 transition-all font-label cursor-pointer"
-                onClick={() => setShowLanguageDropdown(!showLanguageDropdown)}
-              >
-                <span className="material-symbols-outlined text-[18px]">language</span>
-                <span>{t.languageLabel}</span>
-                <img src={currentFlag} alt="Flag" className="w-6 h-4 rounded-sm object-cover" />
-                <span>{currentLanguageName}</span>
-                <span className={`material-symbols-outlined text-[16px] transition-transform duration-200 ${showLanguageDropdown ? 'rotate-180' : ''}`}>
-                  expand_more
-                </span>
-              </button>
+            <div className="flex items-center gap-4 w-full max-w-80 justify-between">
+              {/* Left: Language Label */}
+              <div className="hidden md:flex items-center gap-2 text-1xs font-bold tracking-widest text-neutral-500 font-label whitespace-nowrap">
+                <span className="material-symbols-outlined text-[18px] shrink-0">language</span>
+                <span className="whitespace-nowrap">{t.languageLabel}</span>
+              </div>
 
-              {/* Dropdown Menu */}
-              {showLanguageDropdown && (
-                <div className="absolute top-full right-0 mt-1 bg-white dark:bg-slate-800 border border-neutral-200 dark:border-neutral-700 rounded-lg shadow-lg py-2 min-w-50">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.name}
-                      className={`w-full text-left px-4 py-2 text-sm font-label flex items-center gap-3 transition-colors ${
-                        language === lang.code
-                          ? 'bg-rose-100 dark:bg-rose-900 text-rose-600 dark:text-rose-300 font-bold'
-                          : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700'
-                      }`}
-                      onClick={() => {
-                        updateLanguage(lang.code);
-                        setShowLanguageDropdown(false);
-                      }}
-                    >
-                      <img src={lang.flag} alt="Flag" className="w-6 h-4 rounded-sm object-cover" />
-                      <span>{lang.name}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+              {/* Right: Language Selector Dropdown */}
+              <div className="relative" ref={dropdownRef}>
+                <button
+                  className="flex items-center gap-2 text-1xs font-bold tracking-widest text-neutral-700 dark:text-neutral-300 transition-all font-label cursor-pointer px-3 py-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700 whitespace-nowrap"
+                  onClick={() => setShowLanguageDropdown(!showLanguageDropdown)}
+                >
+                  <img src={currentFlag} alt="Flag" className="w-6 h-4 rounded-sm object-cover shrink-0" />
+                  <span className="whitespace-nowrap">{currentLanguageName}</span>
+                  <span className={`material-symbols-outlined text-[16px] transition-transform duration-200 flex-shrink-0 ${showLanguageDropdown ? 'rotate-180' : ''}`}>
+                    expand_more
+                  </span>
+                </button>
+
+                {/* Dropdown Menu */}
+                {showLanguageDropdown && (
+                  <div className="absolute top-full right-0 mt-1 bg-white dark:bg-slate-800 border border-neutral-200 dark:border-neutral-700 rounded-lg shadow-lg py-2 min-w-50">
+                    {languages.map((lang) => (
+                      <button
+                        key={lang.name}
+                        className={`w-full text-left px-4 py-2 text-sm font-label flex items-center gap-3 transition-colors ${
+                          language === lang.code
+                            ? 'bg-rose-100 dark:bg-rose-900 text-rose-600 dark:text-rose-300 font-bold'
+                            : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700'
+                        }`}
+                        onClick={() => {
+                          updateLanguage(lang.code);
+                          setShowLanguageDropdown(false);
+                        }}
+                      >
+                        <img src={lang.flag} alt="Flag" className="w-6 h-4 rounded-sm object-cover" />
+                        <span>{lang.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>

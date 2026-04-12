@@ -27,10 +27,10 @@ export const LandingHeroSection: React.FC = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
-            <button className="w-full sm:w-auto px-12 py-2 bg-linear-to-br from-[#90003e] to-[#EA2D71] text-white font-headline font-extrabold text-[14px] rounded-xl tracking-wider uppercase shadow-[0_5px_0_#90003e] hover:from-[#b0004d] hover:to-[#ff4d8d] active:translate-y-1 active:shadow-none duration-300 transform">
+            <button className="w-full sm:w-auto px-12 py-2 bg-linear-to-br from-[#90003e] to-[#EA2D71] text-white font-headline font-extrabold text-[14px] rounded-xl tracking-wider uppercase shadow-[0_5px_0_#90003e] hover:from-[#b0004d] hover:to-[#ff4d8d] active:translate-y-1 active:shadow-none duration-300 transform cursor-pointer">
               {t.buttonStart}
             </button>
-            <button className="w-full sm:w-auto px-12 py-2 bg-surface-container-lowest text-[#EA2D71] font-headline font-extrabold text-[14px] rounded-xl tracking-wider border-2 border-[#edeef0] uppercase shadow-[0_3px_0_#edeef0] hover:bg-[#f3f3f3] active:translate-y-1 active:shadow-none duration-300 transform">
+            <button className="w-full sm:w-auto px-12 py-2 bg-surface-container-lowest text-[#EA2D71] font-headline font-extrabold text-[14px] rounded-xl tracking-wider border-2 border-[#edeef0] uppercase shadow-[0_3px_0_#edeef0] hover:bg-[#f3f3f3] active:translate-y-1 active:shadow-none duration-300 transform cursor-pointer">
               {t.buttonSignIn}
             </button>
           </div>

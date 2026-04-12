@@ -41,7 +41,7 @@ export const LanguageSelectionSection: React.FC<LanguageSelectionSectionProps> =
             <button
               key={lang.code}
               onClick={() => handleSelect(lang.code)}
-              className="p-8 bg-surface-container-lowest border-3 border-[#b70051] rounded-2xl transition-all duration-200 transform shadow-[0_5px_0_#b70051] active:translate-y-1 active:shadow-none cursor-pointer hover:scale-110"
+              className="p-8 bg-surface-container-lowest border-3 border-[#edeef0] rounded-2xl transition-all duration-300 transform shadow-[0_3px_0_#edeef0] active:translate-y-1 active:shadow-none cursor-pointer hover:bg-[#f8f8f8]"
             >
               <img src={lang.flag} alt={lang.name} className="w-16 h-12 rounded-lg mx-auto mb-4 object-cover" />
               <h3 className="text-xl font-headline font-bold text-on-surface">{lang.name}</h3>
