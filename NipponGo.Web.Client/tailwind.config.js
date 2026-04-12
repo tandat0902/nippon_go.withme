@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -20,18 +21,21 @@ export default {
 
         // Primary Colors
         'primary': '#b70051',
+        'primary-10': 'rgb(183 0 81 / 0.1)',
         'primary-container': '#de2168',
         'primary-fixed': '#ffd9df',
         'primary-fixed-dim': '#ffb1c1',
 
         // Secondary Colors
         'secondary': '#a23857',
+        'secondary-10': 'rgb(162 56 87 / 0.1)',
         'secondary-container': '#ff81a0',
         'secondary-fixed': '#ffd9df',
         'secondary-fixed-dim': '#ffb1c1',
 
         // Tertiary Colors
         'tertiary': '#006b27',
+        'tertiary-10': 'rgb(0 107 39 / 0.1)',
         'tertiary-container': '#008734',
         'tertiary-fixed': '#85fb93',
         'tertiary-fixed-dim': '#69de7a',
